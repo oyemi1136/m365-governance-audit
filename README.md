@@ -69,6 +69,7 @@ Four Teams were archived, five deleted and three retained. All four guest accoun
 
 ### Reports and project conclusions
 
+- [Project dashboard — metrics, outcomes and skills](reports/project-dashboard.md)
 - [Full project report — sanitised Markdown version](reports/Christtech-M365-Governance-Report.md)
 - [Lessons learned and recommendations](reports/lessons-learned-and-recommendations.md)
 
