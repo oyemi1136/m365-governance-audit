@@ -8,7 +8,7 @@
 
 ## Executive summary
 
-Group 3 reviewed Christtech's Microsoft 365 environment and carried out approved cleanup activities across Microsoft Teams, Entra ID guest accounts and inactive-user mailboxes/licences. The planned privileged-access change using Privileged Identity Management (PIM) could not be completed during this project cycle.
+Group 3 reviewed Christtech's Microsoft 365 environment and carried out cleanup activities across Microsoft Teams, Entra ID guest accounts, and inactive-user mailboxes/licences. The planned privileged-access change using Privileged Identity Management (PIM) could not be completed during this project cycle.
 
 ### Reported outcomes
 
@@ -17,7 +17,7 @@ Group 3 reviewed Christtech's Microsoft 365 environment and carried out approved
 | Teams | 12 reviewed | 4 archived, 5 deleted, 3 retained |
 | Guest accounts | 4 | All 4 removed |
 | Inactive-user mailboxes/licences | 18 identified | 17 completed; 1 remains outstanding |
-| Standing Global Administrators | 5 | PIM change planned but not applied; all 5 remain standing |
+| Standing Global Administrators | 5 | PIM change not applied; all 5 remain standing |
 | Licence cost | 17 licences removed | Estimated $119 monthly / $1,428 annually |
 
 The licence estimate uses the report's stated assumption of $7 per licence per month. SharePoint storage was reported as 20.25 GB before and 21.26 GB after the work; the report notes that tenant activity was still running.
@@ -26,7 +26,7 @@ The licence estimate uses the report's stated assumption of $7 per licence per m
 
 The work was performed on Christtech's live Microsoft 365 tenant between early November and 30 November 2026. The tenant had 239 user accounts before the work. The workloads covered were Microsoft Teams, SharePoint, Exchange Online and Microsoft Entra ID.
 
-Administrative portals used, as listed in the report:
+Administrative portals used:
 - Teams admin center
 - SharePoint admin center
 - Exchange admin center
@@ -41,16 +41,45 @@ Administrative portals used, as listed in the report:
 4. Execute approved cleanup actions through the relevant admin centers.
 5. Record incomplete work, limitations, residual risks and recommended next steps.
 
-## Phases
+## Project documentation
+
+Use the links below to explore the project by phase and deliverable.
 
 ### Phase 1 — Discovery
-The discovery identified 12 Teams, 20.25 GB SharePoint storage used, 4 B2B guest accounts, 0 custom app registrations, 104 mailboxes (including 18 belonging to users confirmed inactive), 5 standing Global Administrators and 239 user accounts before remediation. All 12 Teams had owners; no ownerless Teams were found. See [Phase 1 documentation](phase1-discovery/README.md).
+The discovery identified 12 Teams, 20.25 GB SharePoint storage used, 4 B2B guest accounts, 0 custom app registrations, 104 mailboxes (including 18 belonging to users confirmed inactive), 5 standing Global Administrators and 239 user accounts before remediation. All 12 Teams had owners; no ownerless Teams were found.
+
+- [Phase 1 discovery overview](phase1-discovery/README.md)
+- [Discovery exports — documentation and handling notes](phase1-discovery/exports/README.md)
+- [Discovery dashboard — documentation](phase1-discovery/dashboard/README.md)
 
 ### Phase 2 — Remediation planning
-The plan covered archiving 4 Teams, deleting 5 Teams, retaining 3 Teams, removing all 4 guests, converting 18 inactive-user mailboxes to shared and removing licences, and moving all 5 Global Administrators to PIM-eligible assignments. See [Phase 2 documentation](phase2-plan/README.md).
+The plan covered archiving 4 Teams, deleting 5 Teams, retaining 3 Teams, removing all 4 guests, converting 18 inactive-user mailboxes to shared and removing licences, and moving all 5 Global Administrators to PIM-eligible assignments.
+
+- [Phase 2 remediation plan](phase2-plan/README.md)
+- [Decision register](phase2-plan/decision-register.md)
+- [SOC 2 control mapping](phase2-plan/soc2-control-mapping.md)
 
 ### Phase 3 — Execution
-Three of the four planned action groups were completed or substantially completed. The PIM change was not completed. Of the 18 inactive-user removals, 17 succeeded and one failed. See [Phase 3 documentation](phase3-execution/README.md).
+Four Teams were archived, five deleted and three retained. All four guest accounts were removed. Seventeen of 18 inactive-user cleanups were completed. The PIM change was not completed.
+
+- [Phase 3 execution overview](phase3-execution/README.md)
+- [Execution change log](phase3-execution/change-log.csv)
+- [Evidence collection checklist](phase3-execution/evidence-checklist.md)
+- [Screenshot evidence guidance](phase3-execution/screenshots/README.md)
+
+### Reports and project conclusions
+
+- [Full project report — sanitised Markdown version](reports/Christtech-M365-Governance-Report.md)
+- [Lessons learned and recommendations](reports/lessons-learned-and-recommendations.md)
+
+### Supporting materials
+
+- [Diagram source documentation](diagrams/source/README.md)
+- [Diagram exports documentation](diagrams/exports/README.md)
+- [Announcement template](templates/1-announcement.md)
+- [Team owner confirmation template](templates/2-team-owner-confirmation.md)
+- [Guest confirmation template](templates/3-guest-confirmation.md)
+- [Logic App documentation placeholder](phase3-execution/logic-app/README.md)
 
 ## Results and limitations
 
@@ -59,9 +88,9 @@ Three of the four planned action groups were completed or substantially complete
 - Inactive licensed users: 18 before; 1 outstanding after.
 - Standing Global Administrators: 5 before and 5 after; PIM not applied.
 - SharePoint storage: 20.25 GB before; 21.26 GB after.
-- Screenshots were not captured during execution. The report identifies admin center audit logs and current Teams, guest and mailbox lists as verification sources.
+- Screenshots were not captured during execution. The report identifies admin center audit logs and current Teams, guest and mailbox lists as potential verification sources.
 
-The original report identifies one failed inactive-user removal by name. This portfolio README deliberately omits that individual's name; keep all user-level identifiers out of public portfolio materials.
+The original report identifies one failed inactive-user removal by name. This portfolio copy deliberately omits that individual's name. Keep user-level identifiers out of portfolio materials.
 
 ## Outstanding actions
 
@@ -70,25 +99,11 @@ The original report identifies one failed inactive-user removal by name. This po
 3. Confirm deleted Teams and associated SharePoint sites with owners before the reported 30-day restoration window expires.
 4. Implement and validate sensitivity labels, group creation restrictions, 365-day group expiration and quarterly guest access reviews.
 5. Configure the proposed Teams DLP policy and Global Administrator assignment alert.
-6. Capture and retain screenshots and audit-log exports for future changes.
+6. Collect retrospective evidence where available and capture screenshots and audit-log exports for future changes. Clearly label evidence collected after implementation as retrospective.
 
 ## SOC 2 mapping
 
-The report provides an indicative mapping to CC6.1, CC6.2, CC6.3, C1.2, C1.1 and CC7.2. The mapping is not an audit opinion or proof of SOC 2 compliance. See [SOC 2 control mapping](phase2-plan/soc2-control-mapping.md).
-
-## Repository structure
-
-```text
-m365-governance-audit/
-├── README.md
-├── reports/
-│   └── Christtech-M365-Governance-Report.md
-├── phase1-discovery/
-├── phase2-plan/
-├── phase3-execution/
-├── diagrams/
-└── templates/
-```
+The report provides an indicative mapping to CC6.1, CC6.2, CC6.3, C1.2, C1.1 and CC7.2. This mapping is not an audit opinion or proof of SOC 2 compliance. See the [SOC 2 control mapping](phase2-plan/soc2-control-mapping.md).
 
 ## Evidence and confidentiality
 
@@ -100,4 +115,4 @@ Prepared by Group 3 as identified in the project report. GitHub portfolio mainta
 
 ## Disclaimer
 
-This is a project report and indicative control mapping. It is not an independent SOC 2 examination report, certification, or assurance opinion. All results and figures above are reported project outcomes and should be supported by the organisation's audit logs and administrative records.
+This is a project report and indicative control mapping. It is not an independent SOC 2 examination report, certification, or assurance opinion. Results and figures above are reported project outcomes and should be supported by the organisation's audit logs and administrative records.
