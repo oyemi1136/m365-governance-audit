@@ -1,124 +1,103 @@
-# Microsoft 365 Governance Audit and Remediation
+# Microsoft 365 Governance Audit & Remediation — Christtech
 
-**Case study:** Mercer Logistics Technologies (fictional organisation)  
-**Project type:** Microsoft 365 security, governance and compliance audit  
-**Status:** Assessment and documentation project  
-**Repository visibility:** Private
+**Project:** Christtech Microsoft 365 Governance Audit & Remediation  
+**Project team:** Group 3  
+**Reporting date:** 30 November 2026  
+**Environment:** Live Microsoft 365 tenant  
+**Project phases:** Discovery, remediation planning and execution
 
-## Executive overview
+## Executive summary
 
-This project documents a governance and security audit of a fictional 220-person SaaS company, Mercer Logistics Technologies. The organisation grew from approximately 30 to 220 employees over four years and had accumulated identity, collaboration, application and information-governance risks.
+Group 3 reviewed Christtech's Microsoft 365 environment and carried out approved cleanup activities across Microsoft Teams, Entra ID guest accounts and inactive-user mailboxes/licences. The planned privileged-access change using Privileged Identity Management (PIM) could not be completed during this project cycle.
 
-The engagement is structured around discovery, remediation planning and execution/evidence. Its goal is to establish a clearer, more defensible Microsoft 365 governance baseline and support preparation for a SOC 2 assessment. A project or control mapping is not, by itself, proof of SOC 2 compliance or certification.
+### Reported outcomes
 
-## Business context and initial risk indicators
-
-The scenario supplied for this case study included:
-
-| Area | Initial observation | Governance concern |
+| Workstream | Before / planned | Reported outcome |
 |---|---:|---|
-| Microsoft Teams | 340 teams with no known activity | Unowned or stale collaboration spaces |
-| External identities | 180 B2B guest accounts; about half associated with former vendors | Excessive or outdated external access |
-| App registrations | 450 registrations without owner tracking | Unmanaged application identities and permissions |
-| Exchange Online | 60 former-employee mailboxes still active/licensed | Inappropriate access, retention and licensing exposure |
-| Privileged access | 15 standing Global Administrators | Excessive persistent privilege |
-| Information protection | No sensitivity labels or expiration policy | Weak information classification and lifecycle governance |
-| SharePoint Online | Shared storage quota at 68% | Capacity planning and information lifecycle concern |
+| Teams | 12 reviewed | 4 archived, 5 deleted, 3 retained |
+| Guest accounts | 4 | All 4 removed |
+| Inactive-user mailboxes/licences | 18 identified | 17 completed; 1 remains outstanding |
+| Standing Global Administrators | 5 | PIM change planned but not applied; all 5 remain standing |
+| Licence cost | 17 licences removed | Estimated $119 monthly / $1,428 annually |
 
-These figures are scenario inputs, not live tenant measurements. Replace or supplement them with appropriately anonymised discovery exports where available.
+The licence estimate uses the report's stated assumption of $7 per licence per month. SharePoint storage was reported as 20.25 GB before and 21.26 GB after the work; the report notes that tenant activity was still running.
 
-## Objectives
+## Project context and scope
 
-1. Inventory key Microsoft 365 resources and governance settings.
-2. Identify identity, privileged-access, collaboration, application and information-protection risks.
-3. Classify findings by severity and business impact.
-4. Define prioritised, owner-assigned remediation actions.
-5. Map relevant activities to applicable SOC 2 Trust Services Criteria (TSC).
-6. Maintain an auditable record of decisions, changes, approvals and validation evidence.
+The work was performed on Christtech's live Microsoft 365 tenant between early November and 30 November 2026. The tenant had 239 user accounts before the work. The workloads covered were Microsoft Teams, SharePoint, Exchange Online and Microsoft Entra ID.
 
-## Scope
+Administrative portals used, as listed in the report:
+- Teams admin center
+- SharePoint admin center
+- Exchange admin center
+- Microsoft 365 admin center
+- Microsoft Entra admin center
 
-- Microsoft Entra ID: users, guests, app registrations and identity governance.
-- Privileged Identity Management (PIM): privileged role assignments and just-in-time access.
-- Exchange Online: former employee mailboxes, access, retention and licensing considerations.
-- Microsoft Teams: ownership, activity and lifecycle.
-- SharePoint Online: storage, sharing, information protection and lifecycle.
-- Microsoft Purview capabilities: sensitivity labels and related information-protection controls, where licensed and in scope.
+## Project objectives
 
-Out of scope unless separately approved: a formal SOC 2 examination, penetration testing, production changes without authorisation, and legal determinations about retention.
+1. Discover and document the current Microsoft 365 environment.
+2. Identify unused Teams, guest accounts, inactive licensed users and standing privileged access.
+3. Plan safe and approved remediation actions.
+4. Execute approved cleanup actions through the relevant admin centers.
+5. Record incomplete work, limitations, residual risks and recommended next steps.
 
-## Methodology
+## Phases
 
 ### Phase 1 — Discovery
-Collect authorised configuration and inventory information, document the baseline, validate observations, and create a findings register. See [Phase 1](phase1-discovery/README.md).
+The discovery identified 12 Teams, 20.25 GB SharePoint storage used, 4 B2B guest accounts, 0 custom app registrations, 104 mailboxes (including 18 belonging to users confirmed inactive), 5 standing Global Administrators and 239 user accounts before remediation. All 12 Teams had owners; no ownerless Teams were found. See [Phase 1 documentation](phase1-discovery/README.md).
 
 ### Phase 2 — Remediation planning
-Prioritise risks, define recommended actions, dependencies, owners, acceptance criteria and control mappings. See [Phase 2](phase2-plan/README.md).
+The plan covered archiving 4 Teams, deleting 5 Teams, retaining 3 Teams, removing all 4 guests, converting 18 inactive-user mailboxes to shared and removing licences, and moving all 5 Global Administrators to PIM-eligible assignments. See [Phase 2 documentation](phase2-plan/README.md).
 
-### Phase 3 — Execution and validation
-Record approved changes, implementation dates, change references, test results, rollback plans and evidence. Do not mark an action complete until validation evidence is attached. See [Phase 3](phase3-execution/README.md).
+### Phase 3 — Execution
+Three of the four planned action groups were completed or substantially completed. The PIM change was not completed. Of the 18 inactive-user removals, 17 succeeded and one failed. See [Phase 3 documentation](phase3-execution/README.md).
 
-## Risk rating approach
+## Results and limitations
 
-- **Critical:** Immediate, material exposure requiring urgent containment and escalation.
-- **High:** Significant security or governance weakness requiring prioritised remediation.
-- **Medium:** Meaningful weakness with a manageable exposure or compensating controls.
-- **Low:** Improvement opportunity or limited-impact issue.
+- Active Teams: 12 before; 3 active after, plus 4 archived read-only Teams.
+- Guests: 4 before; 0 after.
+- Inactive licensed users: 18 before; 1 outstanding after.
+- Standing Global Administrators: 5 before and 5 after; PIM not applied.
+- SharePoint storage: 20.25 GB before; 21.26 GB after.
+- Screenshots were not captured during execution. The report identifies admin center audit logs and current Teams, guest and mailbox lists as verification sources.
 
-Each finding should include evidence, impact, likelihood, owner, recommended action and validation method. Severity should be justified rather than inferred from the category alone.
+The original report identifies one failed inactive-user removal by name. This portfolio README deliberately omits that individual's name; keep all user-level identifiers out of public portfolio materials.
+
+## Outstanding actions
+
+1. Resolve the remaining inactive-user/mailbox removal through the approved process.
+2. Complete PIM privileged-access remediation when the tenant permits it; review the proposed emergency-access arrangement before changing permanent assignments.
+3. Confirm deleted Teams and associated SharePoint sites with owners before the reported 30-day restoration window expires.
+4. Implement and validate sensitivity labels, group creation restrictions, 365-day group expiration and quarterly guest access reviews.
+5. Configure the proposed Teams DLP policy and Global Administrator assignment alert.
+6. Capture and retain screenshots and audit-log exports for future changes.
+
+## SOC 2 mapping
+
+The report provides an indicative mapping to CC6.1, CC6.2, CC6.3, C1.2, C1.1 and CC7.2. The mapping is not an audit opinion or proof of SOC 2 compliance. See [SOC 2 control mapping](phase2-plan/soc2-control-mapping.md).
 
 ## Repository structure
 
 ```text
 m365-governance-audit/
 ├── README.md
+├── reports/
+│   └── Christtech-M365-Governance-Report.md
 ├── phase1-discovery/
-│   ├── README.md
-│   ├── exports/
-│   └── dashboard/
 ├── phase2-plan/
-│   ├── README.md
-│   ├── soc2-control-mapping.md
-│   └── decision-register.md
 ├── phase3-execution/
-│   ├── README.md
-│   ├── screenshots/
-│   └── logic-app/
 ├── diagrams/
-│   ├── source/
-│   └── exports/
 └── templates/
 ```
 
-## Tools and technologies
+## Evidence and confidentiality
 
-Expected tools may include Microsoft 365 admin centre, Microsoft Entra admin centre, Microsoft Graph PowerShell, Exchange Online PowerShell, Teams and SharePoint admin centres, Microsoft Purview, Excel/Power BI and diagrams.net. List only tools actually used in the final project record, with versions or modules where relevant.
+This project involved a live production tenant. Do not publish raw tenant exports, personal data, account names, email addresses, tenant IDs, screenshots with identifiable details, access tokens or credentials. The repository is currently private, but private repositories are not a substitute for approved evidence storage. Upload only sanitised evidence that the organisation authorises for portfolio use.
 
-## Evidence and data handling
+## Author and contributors
 
-- Use synthetic or irreversibly anonymised sample data in this portfolio.
-- Never commit passwords, tokens, secrets, private keys, connection strings or production personal data.
-- Review screenshots for tenant names, email addresses, IDs, URLs and other sensitive details before upload.
-- Keep raw production exports outside this repository unless explicitly authorised and securely sanitised.
-- Record evidence references and validation outcomes; do not fabricate screenshots, exports, approvals or change records.
+Prepared by Group 3 as identified in the project report. GitHub portfolio maintained by [@oyemi1136](https://github.com/oyemi1136).
 
-## Project deliverables
+## Disclaimer
 
-- Discovery inventory and findings.
-- Risk-ranked remediation plan.
-- SOC 2 TSC mapping with rationale and evidence expectations.
-- Decision register and change log.
-- Sanitised implementation and validation evidence.
-- Architecture and workflow diagrams.
-- Lessons learned and final recommendations.
-
-## Limitations
-
-Mercer Logistics Technologies is a fictional case study. Initial counts are scenario data. This repository is a project portfolio and does not represent an independent audit opinion, a SOC 2 report, or certification. The final report must distinguish scenario assumptions, verified observations, recommendations and completed actions.
-
-## Author
-
-**GitHub:** [@oyemi1136](https://github.com/oyemi1136)
-
----
-*Documentation should be updated as evidence is validated and project decisions are approved.*
+This is a project report and indicative control mapping. It is not an independent SOC 2 examination report, certification, or assurance opinion. All results and figures above are reported project outcomes and should be supported by the organisation's audit logs and administrative records.
