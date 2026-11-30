@@ -1,51 +1,43 @@
-# Phase 1 — Discovery and Current-State Assessment
+# Phase 1 — Discovery
 
-## Purpose
+## Purpose and environment
 
-Establish a documented baseline of the fictional Mercer Logistics Technologies Microsoft 365 environment, identify governance gaps and collect evidence for risk assessment.
+Group 3 assessed Christtech's live Microsoft 365 tenant between early November and 30 November 2026. The tenant had 239 user accounts before remediation. The discovery covered Microsoft Teams, SharePoint, Exchange Online and Microsoft Entra ID.
 
-## Scenario baseline
+## Tools used
 
-The case study describes a 220-person organisation that grew from approximately 30 employees over four years. The following are supplied scenario indicators and must not be represented as live tenant exports:
+- Teams admin center
+- SharePoint admin center
+- Exchange admin center
+- Microsoft 365 admin center
+- Microsoft Entra admin center
 
-| Resource | Scenario count / condition |
-|---|---|
-| Teams | 340 with no known activity |
-| B2B guests | 180; approximately half linked to former vendors |
-| App registrations | 450 without owner tracking |
-| Former employee mailboxes | 60 active/licensed |
-| Standing Global Administrators | 15 |
-| Sensitivity labels | None in the scenario baseline |
-| Expiration policy | None in the scenario baseline |
-| SharePoint pooled quota | 68% used |
+## Discovery results
 
-## Audit objectives
+| Area | Finding | Notes |
+|---|---:|---|
+| Teams | 12 | All had owners; none were ownerless |
+| SharePoint storage | 20.25 GB | Total used across sites |
+| Guest users | 4 | B2B guests in Entra ID |
+| App registrations | 0 | No custom app registrations in the tenant |
+| Mailboxes | 104 | 18 belonged to users confirmed inactive |
+| Global Administrators | 5 | Standing/permanent assignments |
+| User accounts | 239 | Total before remediation |
 
-- Identify inactive or unowned collaboration resources.
-- Review external identities and their business justification.
-- Assess app registration ownership and permissions.
-- Identify former employee mailbox access, retention and licensing concerns.
-- Review privileged role assignment practices.
-- Assess information classification and lifecycle controls.
-- Record SharePoint capacity and governance considerations.
+The orphaned-Team check found no Teams without an owner, so no ownership cleanup was required.
 
-## Services and collection areas
+## Findings requiring action
 
-| Service | Data to collect | Review focus |
-|---|---|---|
-| Entra ID | Users, guests, app registrations, role assignments | Ownership, lifecycle, least privilege |
-| PIM | Eligible and active role assignments, activation settings | Just-in-time access and approvals |
-| Exchange Online | Mailbox status, licence and access metadata | Leaver process, retention, delegation |
-| Teams | Team inventory, owners, activity metadata | Ownership and lifecycle |
-| SharePoint | Site inventory, sharing and storage metrics | External sharing, capacity, lifecycle |
-| Purview | Label and policy configuration | Classification and protection |
+1. Review inactive Teams and determine whether to archive, delete or retain them.
+2. Validate and remove guest access where no longer required.
+3. Review inactive-user mailboxes and associated licences, following retention and business approval requirements.
+4. Reduce standing privileged access through an appropriate PIM design; this action was planned but not completed in this project cycle.
 
-Collect only data authorised for the engagement. Record collection date, operator, source, query or method, scope, and limitations.
+## Evidence requirements
 
-## Suggested export inventory
+The report states that screenshots were not captured during execution. For a stronger evidence pack, obtain authorised exports or audit-log records for the discovery baseline and the resulting state. Record collection dates, scope and source. Do not invent or reconstruct exports as if they were captured during the audit.
 
-The following files are expected only when genuine, sanitised exports are available:
-
+Suggested evidence files, only when genuine and sanitised:
 - `exports/teams.csv`
 - `exports/guests.csv`
 - `exports/mailboxes.csv`
@@ -53,35 +45,10 @@ The following files are expected only when genuine, sanitised exports are availa
 - `exports/pim-role-assignments.csv`
 - `exports/app-registrations.csv`
 
-Do not create fabricated exports to make the repository appear complete. If the original export is unavailable, document the data requirement and mark it pending.
+## Data handling
 
-## Findings register template
+The assessment concerns a live tenant. Remove user names, email addresses, object IDs, tenant identifiers and other confidential details before adding any export to this private portfolio repository. Keep original evidence in the approved organisational evidence store.
 
-| ID | Area | Observation | Evidence reference | Risk | Recommendation | Owner | Status |
-|---|---|---|---|---|---|---|---|
-| DISC-001 | Teams | 340 teams reported with no known activity in scenario | Pending | To assess | Validate activity and ownership; contact owners before archival | M365 administrator | Open |
-| DISC-002 | Guests | 180 guests reported; around half associated with former vendors | Pending | To assess | Validate sponsor and business need; revoke only after approval | Identity administrator | Open |
-| DISC-003 | Applications | 450 app registrations reported without owner tracking | Pending | To assess | Identify owners, review permissions and credentials | Application owners | Open |
-| DISC-004 | Exchange | 60 former-employee mailboxes reported active/licensed | Pending | To assess | Validate leaver status, legal hold, retention and access | Exchange administrator | Open |
-| DISC-005 | Privileged access | 15 standing Global Administrators reported | Pending | To assess | Review role necessity and move to eligible/time-bound access where appropriate | Security administrator | Open |
-| DISC-006 | Information protection | No sensitivity labels or expiration policy reported | Pending | To assess | Assess classification requirements, licensing and policy design | Compliance lead | Open |
-| DISC-007 | SharePoint | Pooled quota reported at 68% | Pending | To assess | Review growth trend, site usage and lifecycle | SharePoint administrator | Open |
+## Phase 1 status
 
-Risk ratings must be assigned after validating exposure, likelihood, impact and existing compensating controls.
-
-## Dashboard
-
-Place a genuine, sanitised dashboard in `dashboard/` when available. Supported examples include Power BI (`.pbix`), Excel (`.xlsx`) or a static image (`.png`). Include the reporting date, source data period, definitions and known limitations.
-
-## Phase exit criteria
-
-- Scope and collection methods documented.
-- Inventory sources and dates recorded.
-- Findings validated or clearly marked as assumptions.
-- Risk ratings justified.
-- Evidence sanitised and stored securely.
-- Outstanding information requests documented.
-
-## Evidence status
-
-**Current documentation status:** Scenario baseline documented. Original exports and dashboard have not yet been attached to this repository.
+**Discovery completed and findings reported.** The inventory figures above are transcribed from the submitted project report. Underlying exports and screenshots have not been supplied in this repository.
