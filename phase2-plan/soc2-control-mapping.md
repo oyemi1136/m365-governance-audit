@@ -1,41 +1,37 @@
-# SOC 2 Trust Services Criteria — Control Mapping
+# SOC 2 Control Mapping — As Reported
 
-## Purpose and important limitation
+## Purpose and limitation
 
-This document provides an indicative mapping between the Microsoft 365 governance workstreams and relevant SOC 2 Trust Services Criteria (TSC). It is a planning aid, not an official audit opinion, a guarantee of compliance or a substitute for the current AICPA criteria and advice from the organisation's auditor.
+The project report contains an indicative mapping of completed and planned Microsoft 365 governance actions to SOC 2 criteria. This file preserves that mapping. It is not an auditor's opinion, proof of compliance or a SOC 2 attestation report. Confirm criterion applicability and control wording with the organisation's auditor.
 
-The organisation must confirm the applicable criteria, system boundaries, control wording, period and evidence expectations with its SOC 2 practitioner.
+## Mapping from the project report
 
-## Indicative mapping
+| Action | SOC 2 criterion stated in report | Reported status |
+|---|---|---|
+| Remove inactive users and their licences | CC6.2 — remove access when no longer authorised | 17 of 18 done |
+| Remove guest accounts | CC6.2 and CC6.3 — only authorised external access | Done |
+| Archive and delete unused Teams | CC6.1 and C1.2 — protect and dispose of information | Done |
+| Move Global Administrators to PIM-eligible | CC6.3 — least privilege | Not completed |
+| Quarterly guest access review | CC6.2 and CC6.3 — periodic access review | Not done |
+| Sensitivity labels and DLP | C1.1 — identify and protect confidential information | Not done |
+| Alert on new Global Administrator assignment | CC7.2 — monitor for anomalies | Not done |
 
-| Governance area | Relevant TSC area(s) | Example control objective | Example evidence |
-|---|---|---|---|
-| Privileged access / PIM | CC6 — Logical and Physical Access Controls | Restrict privileged access to authorised personnel and appropriate time periods | Approved access reviews, role assignments, PIM settings, activation logs |
-| Guest lifecycle | CC6 — Logical and Physical Access Controls | Authorise, review and remove external access based on business need | Guest inventory, sponsor attestations, access review records, removal logs |
-| Employee offboarding / mailboxes | CC6; CC7 where monitoring is relevant | Revoke or adjust access promptly when employment or engagement ends | HR-triggered tickets, disablement records, mailbox access and retention approvals |
-| Application registrations | CC6; CC7 | Assign accountable owners and review application permissions and credentials | App inventory, owner attestations, permission reviews, credential rotation records |
-| Teams lifecycle | CC6; CC7 | Govern access to collaboration workspaces and detect inappropriate or stale access | Team ownership records, lifecycle policy, access reviews, archival logs |
-| Sensitivity labels / information protection | CC6; C1 — Confidentiality (when applicable) | Classify and protect information according to sensitivity and commitments | Approved classification standard, label configuration, pilot results, user guidance |
-| SharePoint sharing and capacity | CC6; C1 (when applicable); A1 if availability commitments apply | Govern information access and support service availability commitments | Sharing settings, site reviews, capacity reports, alerts and response records |
-| Change management | CC8 — Change Management | Authorise, test, approve and document system changes | Change tickets, approvals, test results, deployment logs, rollback records |
-| Security monitoring and response | CC7 — System Operations | Detect, assess and respond to security events | Alert configuration, incident records, monitoring reviews and response evidence |
+## Interpretation
 
-## Mapping notes
+- The removal of 17 inactive-user accounts/licences was partially completed against the planned 18.
+- Guest removal and Teams lifecycle actions were reported as completed.
+- The PIM action was not completed, so standing Global Administrator access remains an open issue.
+- Quarterly guest access reviews, sensitivity labels, DLP and Global Administrator assignment alerts were not implemented in this cycle.
 
-- CC6, CC7 and CC8 are Common Criteria groupings; confirm the precise criterion and control language in the applicable current framework.
-- C1 is relevant where confidentiality commitments and the selected examination scope require it.
-- A1 is relevant where availability commitments and the selected examination scope require it.
-- A mapping indicates a relationship, not that a control is designed effectively or operating effectively.
-- Evidence should demonstrate both control design and operation over the examination period, as applicable.
+A control mapping indicates a potential relationship between an activity and a criterion; it does not establish that a control is suitably designed or operating effectively over an examination period.
 
-## Evidence register template
+## Evidence expectations
 
-| Evidence ID | Control / objective | Evidence description | Period covered | Owner | Location | Reviewer | Status |
-|---|---|---|---|---|---|---|---|
-| SOC2-E001 | Privileged access | Approved privileged role review | Pending | Security lead | Pending | Pending | Not collected |
-| SOC2-E002 | Guest access | Guest sponsor review and disposition | Pending | Identity lead | Pending | Pending | Not collected |
-| SOC2-E003 | Change management | Approved change and test record | Pending | Change owner | Pending | Pending | Not collected |
+Where authorised, retain:
+- Admin audit logs and before/after inventory records.
+- Approved leaver and guest-access decisions.
+- Teams archive/delete records and owner confirmations.
+- Privileged role assignment exports and PIM configuration/activation tests.
+- Approved information-classification, DLP and monitoring policies, plus test results.
 
-## Review and approval
-
-Record the reviewer, review date, applicable framework version, scope, exceptions and approval decision before treating this mapping as final.
+The report notes that execution screenshots were not captured. Do not claim screenshots exist for this cycle. Use available audit logs and current admin-center lists to verify outcomes.
