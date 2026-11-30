@@ -75,6 +75,7 @@ Four Teams were archived, five deleted and three retained. All four guest accoun
 ### Supporting materials
 
 - [Diagram source documentation](diagrams/source/README.md)
+- [Microsoft 365 governance architecture diagram](diagrams/source/m365-governance-architecture.md)
 - [Diagram exports documentation](diagrams/exports/README.md)
 - [Announcement template](templates/1-announcement.md)
 - [Team owner confirmation template](templates/2-team-owner-confirmation.md)
