@@ -1,65 +1,60 @@
-# Phase 3 — Execution, Change Control and Validation
+# Phase 3 — Execution and Results
 
-## Purpose
+## Summary
 
-Record approved remediation activities and demonstrate whether each change achieved its intended outcome. This phase is evidence-driven: planned work must not be described as implemented until the change and its validation are documented.
+Three of the four planned action groups were completed or substantially completed through the Microsoft 365 admin centers. The PIM privileged-access change was attempted but could not be run.
 
-## Change-control requirements
+## Execution results
 
-Before each production change, document:
+| Action | Admin center | Reported status |
+|---|---|---|
+| Archive 4 Teams | Teams admin center | Done |
+| Delete 5 Teams and associated SharePoint sites | Teams admin center | Done |
+| Remove 18 inactive users/accounts and licences | Exchange and Microsoft 365 admin centers | 17 done; 1 failed |
+| Remove 4 guest users | Entra admin center | Done |
+| Move 5 Global Administrators to PIM-eligible | Entra admin center (PIM) | Not completed |
 
-1. Finding ID and approved remediation action.
-2. Change owner, approver and change/ticket reference.
-3. Scope, affected services and users.
-4. Risk and impact assessment.
-5. Implementation steps and maintenance window.
-6. Pre-change state and backup/export where appropriate.
-7. Test plan and success criteria.
-8. Rollback procedure and decision point.
-9. User communication.
-10. Implementation result, timestamp and evidence.
-11. Post-change validation and reviewer sign-off.
+## Outstanding items and limitations
 
-## Workstream evidence
+- One inactive-user removal failed and remains outstanding. The source report identifies the affected account by name; that name is intentionally omitted from this portfolio documentation.
+- The tenant's current state and usage did not allow the PIM tasks to run. All 5 Global Administrators therefore remain standing assignments.
+- Screenshots were not taken during execution.
+- The report states that the actions can still be verified from admin center audit logs and the current Teams, guest and mailbox lists.
 
-### 01 — Privileged access
-Capture the approved role review, current and resulting assignments, PIM configuration, activation test and emergency-access considerations. Mask identities and tenant identifiers.
+## Before-and-after results
 
-### 02 — Mailboxes
-Document the approved offboarding decision, retention/legal-hold review, mailbox state, delegate/access changes and validation. Never delete or convert mailboxes based only on an inactive employment assumption.
+| Measure | Before | After |
+|---|---:|---:|
+| Active Teams | 12 | 3, plus 4 archived read-only |
+| Guest accounts | 4 | 0 |
+| Licensed inactive users | 18 | 1 outstanding |
+| Inactive users removed | 0 | 17 |
+| Standing Global Administrators | 5 | 5; PIM not applied |
+| SharePoint storage used | 20.25 GB | 21.26 GB |
 
-### 03 — Teams
-Record owner outreach, business response, lifecycle decision, approval and archive/delete action. Preserve required records.
+The report notes that SharePoint storage increased while tenant activity was still running.
 
-### 04 — Guests
-Record sponsor and business-need review, approval, access decision and validation. Do not revoke access solely because a guest appears old or inactive.
+## Cost impact
 
-### 05 — Preventive controls
-Capture approved policies, configuration, pilot scope, test results, exceptions, user communications and monitoring arrangements.
+Estimated annual licence saving:
 
-## Change log
+`17 licences × $7 per licence per month × 12 months = $1,428 per year`
 
-Use `change-log.csv` to record each change. Keep one row per change and reference evidence by relative repository path or an approved ticket reference.
+This is approximately $119 per month. The calculation uses the $7 basic licence price stated in the report and is an estimate, not a verified invoice credit.
 
-## Logic App
+## Required follow-up
 
-Store an export of a Logic App workflow in `logic-app/` only if one was actually developed and approved for this project. Remove connection secrets, credentials, tenant-specific IDs and sensitive parameters. A workflow definition file should be accompanied by a README describing its purpose, triggers, actions, permissions, error handling and testing. Do not upload a placeholder as if it were a deployed workflow.
+1. Resolve the one outstanding inactive-user removal using the approved leaver and retention process.
+2. Revisit PIM and privileged role assignments when the tenant permits the required tasks. Validate the emergency-access design before implementation.
+3. Confirm ownership and recovery requirements for deleted Teams and associated SharePoint sites before the 30-day restoration window closes.
+4. Implement and test sensitivity labels, group creation restrictions, 365-day group expiration and quarterly guest access reviews.
+5. Configure and validate the proposed Teams DLP policy and alert for new Global Administrator assignments.
+6. For future changes, capture screenshots and export audit logs as evidence.
 
-## Screenshot standards
+## Evidence and change log
 
-- Sanitise tenant names, email addresses, object IDs and sensitive URLs.
-- Include capture date and a short explanation in the filename or adjacent evidence log.
-- Capture enough context to show the setting and result without exposing unrelated information.
-- Keep original production evidence in the approved secure evidence store; publish only approved sanitised copies.
+The report confirms no execution screenshots were captured in this cycle. Use the change log for future or retrospective records only when supported by actual audit logs or administrative records. Do not create fictional timestamps, approvals or evidence.
 
-## Validation and closure
+## Phase 3 status
 
-A change may be marked complete only when:
-- The approved change was implemented.
-- The resulting configuration was checked.
-- Success criteria were met or exceptions recorded.
-- Evidence is stored and referenced.
-- Rollback or remediation of failed outcomes is documented.
-- An appropriate reviewer has accepted the result.
-
-**Current status:** Execution evidence has not yet been supplied in this repository. Populate the change log and evidence folders only with genuine, approved records.
+**Core cleanup actions completed with two exceptions:** one failed inactive-user removal and the uncompleted PIM change. The report's limitations and follow-up actions are part of the project outcome and should remain visible in the portfolio.
