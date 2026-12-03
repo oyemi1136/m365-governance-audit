@@ -51,6 +51,7 @@ The discovery identified 12 Teams, 20.25 GB SharePoint storage used, 4 B2B guest
 - [Phase 1 discovery overview](phase1-discovery/README.md)
 - [Discovery exports — documentation and handling notes](phase1-discovery/exports/README.md)
 - [Discovery dashboard — documentation](phase1-discovery/dashboard/README.md)
+- [Discovery summary — reported baseline metrics](phase1-discovery/dashboard/discovery-summary.md)
 
 ### Phase 2 — Remediation planning
 The plan covered archiving 4 Teams, deleting 5 Teams, retaining 3 Teams, removing all 4 guests, converting 18 inactive-user mailboxes to shared and removing licences, and moving all 5 Global Administrators to PIM-eligible assignments.
