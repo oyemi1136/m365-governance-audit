@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1040" viewBox="0 0 1400 1040" role="img" aria-labelledby="title desc">
+<title id="title">Christtech Microsoft 365 Governance Audit Architecture</title>
+<desc id="desc">Conceptual diagram of Microsoft 365 administration portals, workloads reviewed, governance lifecycle, reported outcomes and recommended follow-up.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#52657a"/></marker>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#172b4d}
+    .heading{font-size:28px;font-weight:700}.sub{font-size:15px;fill:#52657a}
+    .section{font-size:19px;font-weight:700}.boxhead{font-size:17px;font-weight:700}
+    .body{font-size:14px}.small{font-size:12px;fill:#52657a}
+    .portal{fill:#eaf2ff;stroke:#4778b8;stroke-width:2}.service{fill:#edf7f2;stroke:#4d9272;stroke-width:2}
+    .stage{fill:#fff5e6;stroke:#c18a35;stroke-width:2}.result{fill:#f1efff;stroke:#7969b5;stroke-width:2}
+    .future{fill:#fff0f0;stroke:#bd7373;stroke-width:2}
+    .line{stroke:#52657a;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#a66a6a;stroke-width:2;fill:none;stroke-dasharray:7 6;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1400" height="1040" fill="#ffffff"/>
+<text x="700" y="48" text-anchor="middle" class="heading">Christtech Microsoft 365 Governance Audit</text>
+<text x="700" y="76" text-anchor="middle" class="sub">Conceptual architecture and remediation workflow • Reporting date: 30 November 2026</text>
+
+<text x="70" y="125" class="section">1. Administration portals</text>
+<rect x="70" y="145" width="250" height="70" rx="12" class="portal"/><text x="195" y="174" text-anchor="middle" class="boxhead">Microsoft 365</text><text x="195" y="197" text-anchor="middle" class="body">admin center</text>
+<rect x="355" y="145" width="250" height="70" rx="12" class="portal"/><text x="480" y="174" text-anchor="middle" class="boxhead">Teams</text><text x="480" y="197" text-anchor="middle" class="body">admin center</text>
+<rect x="640" y="145" width="250" height="70" rx="12" class="portal"/><text x="765" y="174" text-anchor="middle" class="boxhead">SharePoint</text><text x="765" y="197" text-anchor="middle" class="body">admin center</text>
+<rect x="925" y="145" width="180" height="70" rx="12" class="portal"/><text x="1015" y="174" text-anchor="middle" class="boxhead">Exchange</text><text x="1015" y="197" text-anchor="middle" class="body">admin center</text>
+<rect x="1140" y="145" width="190" height="70" rx="12" class="portal"/><text x="1235" y="174" text-anchor="middle" class="boxhead">Microsoft Entra</text><text x="1235" y="197" text-anchor="middle" class="body">admin center</text>
+
+<text x="70" y="275" class="section">2. Microsoft 365 workloads reviewed</text>
+<path d="M195 215 V245 H700 V290 M480 215 V255 H700 M765 215 V255 H700 M1015 215 V255 H700 M1235 215 V245 H700" class="line"/>
+<rect x="70" y="300" width="285" height="105" rx="12" class="service"/><text x="212" y="332" text-anchor="middle" class="boxhead">Microsoft Teams</text><text x="212" y="359" text-anchor="middle" class="body">12 teams reviewed</text><text x="212" y="382" text-anchor="middle" class="small">Lifecycle and ownership</text>
+<rect x="385" y="300" width="285" height="105" rx="12" class="service"/><text x="527" y="332" text-anchor="middle" class="boxhead">SharePoint Online</text><text x="527" y="359" text-anchor="middle" class="body">20.25 GB at discovery</text><text x="527" y="382" text-anchor="middle" class="small">Sites and storage</text>
+<rect x="715" y="300" width="285" height="105" rx="12" class="service"/><text x="857" y="332" text-anchor="middle" class="boxhead">Exchange Online</text><text x="857" y="359" text-anchor="middle" class="body">104 mailboxes reviewed</text><text x="857" y="382" text-anchor="middle" class="small">Inactive mailboxes and licences</text>
+<rect x="1045" y="300" width="285" height="105" rx="12" class="service"/><text x="1187" y="332" text-anchor="middle" class="boxhead">Microsoft Entra ID</text><text x="1187" y="359" text-anchor="middle" class="body">239 user accounts at discovery</text><text x="1187" y="382" text-anchor="middle" class="small">Guests and privileged roles</text>
+
+<text x="70" y="465" class="section">3. Governance audit and remediation lifecycle</text>
+<rect x="70" y="490" width="225" height="88" rx="12" class="stage"/><text x="182" y="524" text-anchor="middle" class="boxhead">1. Discover</text><text x="182" y="550" text-anchor="middle" class="body">Review resources and risks</text>
+<rect x="350" y="490" width="225" height="88" rx="12" class="stage"/><text x="462" y="524" text-anchor="middle" class="boxhead">2. Plan</text><text x="462" y="550" text-anchor="middle" class="body">Prioritise remediation</text>
+<rect x="630" y="490" width="225" height="88" rx="12" class="stage"/><text x="742" y="524" text-anchor="middle" class="boxhead">3. Review</text><text x="742" y="550" text-anchor="middle" class="body">Review and authorise changes</text>
+<rect x="910" y="490" width="225" height="88" rx="12" class="stage"/><text x="1022" y="524" text-anchor="middle" class="boxhead">4. Execute</text><text x="1022" y="550" text-anchor="middle" class="body">Apply approved changes</text>
+<rect x="1190" y="490" width="140" height="88" rx="12" class="stage"/><text x="1260" y="524" text-anchor="middle" class="boxhead">5. Validate</text><text x="1260" y="550" text-anchor="middle" class="body">Document</text>
+<path d="M295 534 H345 M575 534 H625 M855 534 H905 M1135 534 H1185" class="line"/>
+<path d="M700 405 V445 H182 V485 M700 445 H1260 V485" class="line"/>
+
+<text x="70" y="640" class="section">4. Reported outcomes</text>
+<rect x="70" y="665" width="285" height="105" rx="12" class="result"/><text x="212" y="698" text-anchor="middle" class="boxhead">Teams</text><text x="212" y="726" text-anchor="middle" class="body">4 archived • 5 deleted</text><text x="212" y="749" text-anchor="middle" class="body">3 retained</text>
+<rect x="385" y="665" width="285" height="105" rx="12" class="result"/><text x="527" y="698" text-anchor="middle" class="boxhead">Guest accounts</text><text x="527" y="726" text-anchor="middle" class="body">4 identified and removed</text><text x="527" y="749" text-anchor="middle" class="small">Reported in final project report</text>
+<rect x="715" y="665" width="285" height="105" rx="12" class="result"/><text x="857" y="698" text-anchor="middle" class="boxhead">Inactive users</text><text x="857" y="726" text-anchor="middle" class="body">17 of 18 cleanup actions</text><text x="857" y="749" text-anchor="middle" class="body">completed</text>
+<rect x="1045" y="665" width="285" height="105" rx="12" class="result"/><text x="1187" y="698" text-anchor="middle" class="boxhead">Global Administrators</text><text x="1187" y="726" text-anchor="middle" class="body">5 remain standing</text><text x="1187" y="749" text-anchor="middle" class="small">PIM migration not completed</text>
+<path d="M1260 578 V625 H212 V660 M1260 625 H1187 V660" class="line"/>
+
+<text x="70" y="835" class="section">5. Recommended follow-up — not completed in this project cycle</text>
+<rect x="70" y="858" width="230" height="82" rx="12" class="future"/><text x="185" y="890" text-anchor="middle" class="boxhead">Complete PIM</text><text x="185" y="914" text-anchor="middle" class="body">Eligible role assignments</text>
+<rect x="330" y="858" width="230" height="82" rx="12" class="future"/><text x="445" y="890" text-anchor="middle" class="boxhead">Data protection</text><text x="445" y="914" text-anchor="middle" class="body">Sensitivity labels and DLP</text>
+<rect x="590" y="858" width="230" height="82" rx="12" class="future"/><text x="705" y="890" text-anchor="middle" class="boxhead">Group governance</text><text x="705" y="914" text-anchor="middle" class="body">Creation and expiry controls</text>
+<rect x="850" y="858" width="230" height="82" rx="12" class="future"/><text x="965" y="890" text-anchor="middle" class="boxhead">Guest reviews</text><text x="965" y="914" text-anchor="middle" class="body">Quarterly access reviews</text>
+<rect x="1110" y="858" width="220" height="82" rx="12" class="future"/><text x="1220" y="890" text-anchor="middle" class="boxhead">Admin alerts</text><text x="1220" y="914" text-anchor="middle" class="body">Global Admin assignment</text>
+<text x="700" y="990" text-anchor="middle" class="small">Portfolio diagram based on the final project report. Conceptual only; not a tenant configuration export or independent verification.</text>
+</svg>
