@@ -88,7 +88,7 @@ The project work and documentation demonstrate experience with:
 
 Screenshots were not captured during the execution period. The report identifies administrative audit logs and current resource lists as possible verification sources. Evidence collected after the work must be labelled **retrospective** and should be checked against its source and date.
 
-See the [evidence collection checklist](../phase3-execution/evidence-checklist.md) and [execution change log](../phase3-execution/change-log.csv).
+See the [formal evidence register](../phase3-execution/evidence-register.md), [evidence collection checklist](../phase3-execution/evidence-checklist.md) and [execution change log](../phase3-execution/change-log.csv).
 
 ## Project deliverables
 
