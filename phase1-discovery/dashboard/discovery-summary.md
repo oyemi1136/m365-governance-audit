@@ -35,4 +35,4 @@
 
 - [Phase 1 discovery overview](../README.md)
 - [Discovery exports and evidence handling](../exports/README.md)
-- [Project dashboard](../../../reports/project-dashboard.md)
+- [Project dashboard](../../reports/project-dashboard.md)
