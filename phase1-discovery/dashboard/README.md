@@ -2,7 +2,7 @@
 
 ## Status
 
-A separate Power BI (.pbix), Excel or image dashboard export was not supplied as part of the project materials. The portfolio dashboard is documented in [reports/project-dashboard.md](../../../reports/project-dashboard.md).
+A separate Power BI (.pbix), Excel or image dashboard export was not supplied as part of the project materials. The portfolio dashboard is documented in [reports/project-dashboard.md](../../reports/project-dashboard.md).
 
 For a concise discovery-stage view, see [discovery-summary.md](./discovery-summary.md).
 
