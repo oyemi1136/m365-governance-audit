@@ -58,3 +58,10 @@ The report confirms no execution screenshots were captured in this cycle. Use th
 ## Phase 3 status
 
 **Core cleanup actions completed with two exceptions:** one failed inactive-user removal and the uncompleted PIM change. The report's limitations and follow-up actions are part of the project outcome and should remain visible in the portfolio.
+
+## Evidence register and verification limitations
+
+The project team was instructed not to upload screenshots, and the team no longer has access to the Christtech tenant. This repository therefore documents outcomes from the final project report and does not claim independent verification through original tenant screenshots or audit logs.
+
+See the [formal evidence register](evidence-register.md) for the documentary basis of each reported result, the corroborating records that would ordinarily be expected, and the current verification status. The [evidence checklist](evidence-checklist.md) records evidence limitations and safeguards. Do not create or backdate screenshots, logs, approvals or timestamps.
+
